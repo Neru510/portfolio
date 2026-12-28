@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata = {
   title: "Héloïse Rigaux - Portfolio",
-  description: "Portfolio d'Héloïse Rigaux - Étudiante en IAMSI",
+  description: "Portfolio d'Héloïse Rigaux - Étudiante à l'Université de Technologie de Troyes (ISI)",
 };
 
 export default function RootLayout({ children }) {

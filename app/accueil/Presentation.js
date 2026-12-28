@@ -66,7 +66,12 @@ export default function Presentation() {
                         <span className="text-[#D49C6A]"> le désir d'apprendre, de concevoir et de transmettre.</span>
                         <br /><br />
 
-                        Ce désir d'apprentissage s'exprime à travers chacun de mes projets. J'ai récemment terminé
+                        Je viens de rejoindre l'<span className="text-[#D49C6A]">Université de Technologie de Troyes</span> dans le parcours
+                        <span className="font-medium text-[#D49C6A]"> Informatique et Système d'Information</span>, où je continue de développer une réelle polyvalence,
+                        alliant vision stratégique, compétences techniques et sens du travail en équipe.
+                        <br /><br />
+
+                        Ce désir d'apprentissage s'exprime à travers chacun de mes projets. En 2025, j'ai mené
                         <b className="font-semibold text-[#D49C6A]"> la conception et le développement du site GoPetSit</b>, une start-up dédiée à la garde d'animaux.
                         J'y ai assuré la gestion du projet tout en participant activement au développement, en collaboration étroite avec la fondatrice et une équipe de cinq personnes.
                         <br /><br />
@@ -76,15 +81,6 @@ export default function Presentation() {
                         ou le
                         <a className="font-medium text-[#D49C6A]" href="https://www.festivaldujeu-montpellier.org/" target="_blank" rel="noopener noreferrer" aria-label="Festival du jeu (lien externe)"> festival du jeu </a>
                         m'a permis de mieux comprendre les dynamiques internes des organisations et l'importance de l'apprentissage collectif.
-                        <br /><br />
-
-                        C'est dans cette logique que j'ai choisi le parcours <span className="text-[#D49C6A]">IAMSI</span>, orienté gestion et pilote.
-                        Mon objectif : <span className="font-medium text-[#D49C6A]"> développer une réelle polyvalence</span>, alliant vision stratégique,
-                        compétences techniques et sens du travail en équipe. Je souhaite poursuivre cette trajectoire en intégrant une école d'ingénieur afin d'approfondir ces compétences.
-                        <br /><br />
-
-                        Aujourd'hui, je souhaite étudier à Montréal pour explorer un nouveau cadre de vie, découvrir une autre culture,
-                        m'ouvrir à de nouvelles façons de travailler et multiplier les expériences humaines autant que professionnelles.
                         <br /><br />
 
                         Je poursuis ma formation avec l'envie de créer des projets utiles, durables et ouverts aux autres.
