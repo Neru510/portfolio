@@ -1,182 +1,114 @@
+export const masteryLevels = {
+  1: "À consolider",
+  2: "À confirmer",
+  3: "Confirmé",
+  4: "Maîtrisé",
+};
+
 export const subskills = {
-    1: {
-        1: [],
-        2: [
-            "Partir des exigences et aller jusqu’à une application complète",
-            {
-                nom: 'AC1',
-                descr: "Élaborer et implémenter les spécifications fonctionnelles et non fonctionnelles à partir des exigences"
-            },
-            {
-                nom: 'AC2',
-                descr: "Appliquer des principes d’accessibilité et d’ergonomie"
-            },
-            {
-                nom: 'AC3',
-                descr: "Adopter de bonnes pratiques de conception et de programmation"
-            },
-            {
-                nom: 'AC4',
-                descr: "Vérifier et valider la qualité de l’application par les tests"
-            }
-        ],
-        3: [
-            "Adapter des applications sur un ensemble de supports (embarqué, web, mobile, IoT…)",
-            {
-                nom: 'AC1',
-                descr: "Choisir et implémenter les architectures adaptées"
-            },
-            {
-                nom: 'AC2',
-                descr: "Faire évoluer une application existante"
-            },
-            {
-                nom: 'AC3',
-                descr: "Intégrer des solutions dans un environnement de production"
-            },
-        ]
-    },
-    2: {
-        1: [],
-        2: [
-            "Sélectionner les algorithmes adéquats pour répondre à un problème donné",
-            {
-                nom: 'AC1',
-                descr : "Choisir des structures de données complexes adaptées au problème"
-            },
-            {
-                nom: 'AC2',
-                descr : "Utiliser des techniques algorithmiques adaptées pour des problèmes complexes (par ex. recherche opérationnelle, méthodes arborescentes, optimisation globale, intelligence artificielle…)"
-            },
-            {
-                nom : "AC3",
-                descr : "Comprendre les enjeux et moyens de sécurisation des données et du code"
-            },
-            {
-                nom : "AC4",
-                descr : "Évaluer l’impact environnemental et sociétal des solutions proposées"
-            }
-        ],
-        3: []
-    },
-    3: {
-        1: [],
-        2: [
-            "Déployer des services dans une architecture réseau",
-            {
-                nom : "AC1",
-                descr : "Concevoir et développer des applications communicantes"
-            },
-            {
-                nom: "AC2",
-                descr: "Utiliser des serveurs et des services réseaux virtualisés"
-            },
-            {
-                nom: "AC3",
-                descr: "Sécuriser les services et données d’un système"
-            }
-        ],
-        3: []
-    },
-    4: {
-        1: [],
-        2: [
-            "Optimiser une base de données, interagir avec une application et mettre en œuvre la sécurité",
-            {
-                nom: 'AC1',
-                descr : "Optimiser les modèles de données de l’entreprise"
-            },
-            {
-                nom: 'AC2',
-                descr: "Assurer la confidentialité des données (intégrité et sécurité)"
-            },
-            {
-                nom: 'AC3',
-                descr: "Organiser la restitution de données à travers la programmation et la visualisation"
-            },
-            {
-                nom: 'AC4',
-                descr: "Manipuler des données hétérogènes"
-            }
-        ],
-        3: []
-    },
-    5: {
-        1: [],
-        2: [
-            "Appliquer une démarche de suivi de projet en fonction des besoins métiers des clients et des utilisateurs",
-            {
-                nom: 'AC1',
-                descr : "Identifier les processus présents dans une organisation en vue d’améliorer les systèmes d’information"
-            },
-            {
-                nom: 'AC2',
-                descr: "Formaliser les besoins du client et de l’utilisateur"
-            },
-            {
-                nom: 'AC3',
-                descr: "Identifier les critères de faisabilité d’un projet informatique"
-            },
-            {
-                nom: 'AC4',
-                descr: "Définir et mettre en œuvre une démarche de suivi de projet"
-            }
-        ],
-        3: [
-            "Participer à la conception et à la mise en œuvre d’un projet système d’information",
-            {
-                nom: 'AC1',
-                descr : "Mesurer les impacts économiques, sociétaux et technologiques d’un projet informatique"
-            },
-            {
-                nom: 'AC2',
-                descr : "Savoir intégrer un projet informatique dans le système d’information d’une organisation"
-            },
-            {
-                nom: 'AC3',
-                descr : "Savoir adapter un système d’information"
-            },
-        ]
-    },
-    6: {
-        1: [],
-        2: [
-            "Situer son rôle et ses missions au sein d’une équipe informatique",
-            {
-                nom: 'AC1',
-                descr: "Comprendre la diversité, la structure et la dimension de l’informatique dans une organisation (ESN, DSI, …)"
-            },
-            {
-                nom: 'AC2',
-                descr: "Appliquer une démarche pour intégrer une équipe informatique au sein d’une organisation"
-            },
-            {
-                nom: 'AC3',
-                descr: "Mobiliser les compétences interpersonnelles pour intégrer une équipe informatique"
-            },
-            {
-                nom: 'AC4',
-                descr: "Rendre compte de son activité professionnelle"
-            }
-        ],
-        3: [
-            "Manager une équipe informatique",
-            {
-                nom: 'AC1',
-                descr: "Organiser et partager une veille technologique et informationnelle"
-            },
-            {
-                nom: 'AC2',
-                descr: "Identifier les enjeux de l’économie de l’innovation numérique"
-            },
-            {
-                nom: 'AC3',
-                descr: "Guider la conduite du changement informatique au sein d’une organisation"
-            },
-            {
-                nom: 'AC4',
-                descr: "Accompagner le management de projet informatique"
-            },
-        ]
-    }
+  1: {
+    nom: "Analyser",
+    items: [
+      {
+        id: "def_besoin",
+        nom: "Définition du besoin",
+        descr: "Définir les périmètres du besoin et repérer les sources de données utiles pour un projet informatique ou de SI",
+      },
+      {
+        id: "modelisation",
+        nom: "Modélisation",
+        descr: "Modéliser les besoins métier et établir les exigences fonctionnelles générales d'une solution informatique",
+      },
+      {
+        id: "specifications",
+        nom: "Spécifications",
+        descr: "Spécifier les exigences fonctionnelles, techniques, organisationnelles et sociétales dans le cahier des charges",
+      },
+    ],
+  },
+  2: {
+    nom: "Élaborer",
+    items: [
+      {
+        id: "modeles",
+        nom: "Modèles",
+        descr: "Exprimer la solution informatique sous la forme de modèles en exploitant les standards pertinents",
+      },
+      {
+        id: "solutions",
+        nom: "Solutions techniques",
+        descr: "Formaliser les solutions techniques adaptées aux besoins du projet/SI à partir d'un état de l'art",
+      },
+      {
+        id: "evaluation",
+        nom: "Évaluation",
+        descr: "Évaluer la qualité du modèle pour la conception de la solution en le confrontant aux règles de l'art et aux besoins",
+      },
+      {
+        id: "traduction",
+        nom: "Traduction",
+        descr: "Traduire le modèle validé en une architecture complète, cohérente et extensible (spécifications détaillées)",
+      },
+    ],
+  },
+  3: {
+    nom: "Concrétiser",
+    items: [
+      {
+        id: "env_dev",
+        nom: "Environnement de développement",
+        descr: "Mettre en place un environnement de développement favorable à la concrétisation d'une solution informatique",
+      },
+      {
+        id: "prototype",
+        nom: "Prototypage",
+        descr: "Prototyper et évaluer une solution logicielle en situation, en tenant compte des enjeux et des besoins du SI",
+      },
+      {
+        id: "integration",
+        nom: "Intégration / Recette",
+        descr: "Intégrer et recetter une solution informatique pour préparer son déploiement",
+      },
+    ],
+  },
+  4: {
+    nom: "Accompagner",
+    items: [
+      {
+        id: "tactique",
+        nom: "Tactique de transformation",
+        descr: "Analyser l'organisation et définir une tactique de transformation des usages d'une solution/SI",
+      },
+      {
+        id: "deploiement",
+        nom: "Déploiement & accompagnement",
+        descr: "Déployer une solution/SI en mettant en œuvre une démarche d'accompagnement du changement",
+      },
+      {
+        id: "evolution",
+        nom: "Évolution continue",
+        descr: "Concevoir et mettre en place une stratégie d'évolution continue d'un système d'information",
+      },
+    ],
+  },
+  5: {
+    nom: "Piloter / Sécuriser",
+    items: [
+      {
+        id: "cadrage",
+        nom: "Cadrage",
+        descr: "Cadrer un projet informatique en analysant l'alignement de la solution aux enjeux de l'organisation",
+      },
+      {
+        id: "elaboration",
+        nom: "Organisation & planification",
+        descr: "Élaborer un mode d'organisation, de collaboration et une planification pour un projet informatique",
+      },
+      {
+        id: "suivi",
+        nom: "Suivi & livraison",
+        descr: "Assurer le suivi d'un projet informatique, du lancement à la livraison, en garantissant les objectifs fixés",
+      },
+    ],
+  },
 };

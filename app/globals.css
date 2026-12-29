@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3d77a;
+  --foreground: #5c2a1e;
+  --accent: #b84a1f;
+  --accent-soft: #d49c6a;
 }
 
 @theme inline {
@@ -11,7 +13,7 @@
 }
 
 html {
-  background-color: #0a0a0a;
+  background-color: #e8cc6a;
 }
 
 body {
@@ -20,7 +22,7 @@ body {
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
-  background-color: #0a0a0a;
+  background-color: #e8cc6a;
   min-height: 100vh;
   color: var(--foreground);
 }

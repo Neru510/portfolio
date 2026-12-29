@@ -1,31 +1,39 @@
-let skills = [];
-let colors = [
-    "#c23d3d", // rouge neutre
-    "#d08a3c", // orange neutre
-    "#bfae4f", // jaune neutre
-    "#5d8a66", // vert neutre
-    "#4a6fa5", // bleu neutre
-    "#8a6fa1"  // violet neutre
+const skills = [
+  {
+    id: "1",
+    code: "ISI-1",
+    nom: "Analyser",
+    color: "#c23d3d",
+    descr: "Analyser le contexte et formaliser les besoins d'un projet informatique ou de SI en prenant en compte la complexité socio-technique",
+  },
+  {
+    id: "2",
+    code: "ISI-2",
+    nom: "Élaborer",
+    color: "#d08a3c",
+    descr: "Élaborer une solution numérique en prenant en compte les conséquences sur la société et les individus",
+  },
+  {
+    id: "3",
+    code: "ISI-3",
+    nom: "Concrétiser",
+    color: "#9c391b",
+    descr: "Concrétiser une solution informatique en faisant preuve d'innovation dans un souci de faisabilité et de soutenabilité",
+  },
+  {
+    id: "4",
+    code: "ISI-4",
+    nom: "Accompagner",
+    color: "#5d8a66",
+    descr: "Accompagner le déploiement et les usages d'une solution/SI avec une logique d'amélioration continue",
+  },
+  {
+    id: "5",
+    code: "ISI-5",
+    nom: "Piloter / Sécuriser",
+    color: "#4a6fa5",
+    descr: "Sécuriser la livraison d'une solution informatique alignée aux enjeux de l'organisation en pilotant projet et équipes",
+  },
 ];
-let description = [
-    "Réaliser un développement d’application",
-    "Optimiser des applications",
-    "Administrer des systèmes informatiques communicants complexes",
-    "Gérer des données de l’information",
-    "Conduire un projet",
-    "Collaborer au sein d’une équipe informatique"
-]
-
-for (let i = 1; i < 7; i++) {
-    skills.push(
-        {
-            id : `${i}`,
-            nom : `Compétence ${i}`,
-            img : `/portfolio/img/projects/skills/skill${i}.png`,
-            color : `${colors[i-1]}`,
-            descr : `${description[i-1]}`
-        }
-    )
-}
 
 export default skills;

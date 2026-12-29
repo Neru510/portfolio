@@ -7,6 +7,7 @@ export const projects = [
         dateLabel: "Décembre 2025 - Août 2026",
         description: "Alternance à Nudibranches Technologies, en développement full-stack.",
         type: "Alternance",
+        category: "experience",
         images: {
             logo : `${lien}nudibranches/logo.png`,
             preuves: [
@@ -164,6 +165,7 @@ export const projects = [
             "m'a permis de développer des compétences techniques et de gestion de projet, tout en apprenant à jongler " +
             "entre travail, vie personnelle et études.",
         type : "Projet",
+        category: "project",
         images : {
             logo : `${lien}gopetsit/logo.svg`,
             preuves : [
@@ -314,14 +316,15 @@ export const projects = [
     },
     {
         id : "ctfz",
-        title: "CTF+Z",
-        date: "2025-09",
-        dateLabel: "Septembre 2025 - Décembre 2025",
+        title: "CTF+Z - \"Capture the flag\"",
+        date: "2024-09",
+        dateLabel: "Septembre - Décembre 2024",
         description: "Le projet CTF+Z, réalisé dans le cadre de la deuxième année de BUT Informatique, consistait en " +
             "la création d'un site web de \"Capture The Flag\" (CTF) et le développement de divers défis pour gagner " +
             "des flags. Ce projet, mené sur une période de trois mois en utilisant la méthodologie SCRUM, a été une " +
             "expérience enrichissante tant sur le plan technique que personnel.",
         type : "Projet Académique",
+        category: "project",
         images : {
             logo : `${lien}ctfz/logo.png`,
             preuves : [
@@ -455,17 +458,12 @@ export const projects = [
         title: "Stage à La Poste",
         date: "2025-01",
         dateLabel: "Janvier - Avril 2025",
-        description: "Dans le cadre de mon stage de deuxième année de BUT Informatique, j'ai eu l'opportunité de " +
-            "travailler pendant 12 semaines au sein de la DSI BSCC de La Poste, plus précisément à la RPA Factory, " +
-            "spécialisée dans la Robotic Process Automation (RPA). Ce stage a été une expérience professionnelle " +
-            "enrichissante qui m'a permis de développer et d'appliquer un large éventail de compétences techniques et " +
-            "organisationnelles.",
+        description: "Développement et mise en production d'un robot, maintenance et migration de robots existants, création de routes API.",
         type : "Experience Professionnelle",
+        category: "experience",
         images : {
             logo : `${lien}laposte/logo.png`,
-            preuves : [
-                `${lien}laposte/img1.png`
-            ]
+            preuves : []
         },
         disclaimer : "Étant donné le contexte de la réalisation de ce projet, je ne peux que donner la couverture de mon rapport de stage comme preuve.",
         liens : {},
@@ -583,6 +581,7 @@ export const projects = [
         dateLabel: "Novembre 2025 - Janvier 2026",
         description: "Projet académique réalisé en duo dans le cadre du BUT Informatique, consistant à développer une application full-stack autour du thème des critiques de recettes de cuisine, avec une API REST Symfony/API Platform et un client Vue.js.",
         type: "Projet",
+        category: "project",
         images: {
             // logo: `${lien}snorlax/logo.svg`,
             preuves: [

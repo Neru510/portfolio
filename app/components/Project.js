@@ -11,8 +11,9 @@ export default function Project({ nomProjet }) {
     const project = projects.find(s => s.id === String(nomProjet));
     if (!project) return <div className="text-center text-red-500 py-8">Projet introuvable.</div>;
 
-    const { title, content, images, liens, skills_overview, skills: projectSkills } = project;
+    const { title, content, images, liens, skills_overview, skills: projectSkills, category } = project;
     const preuves = images?.preuves || [];
+    const showPreuves = category === "project" && preuves.length > 0;
 
     const groupedSkills = {};
     if (projectSkills && projectSkills.length > 0) {
@@ -29,9 +30,9 @@ export default function Project({ nomProjet }) {
     return (
         <section className="w-full pt-30 text-[rgba(89,0,0,1)] py-10 px-0">
             <div className="mx-4 md:mx-8 mb-6 rounded-2xl bg-[#ffd969] border border-[#9c391b]/30 shadow-lg px-4 py-3 inline-flex">
-                <a href="/portfolio/#projets" className="flex items-center text-[rgba(89,0,0,1)] hover:text-[#9c391b] transition font-medium" aria-label="Retour aux projets">
+                <a href={`/portfolio/#${category === "experience" ? "experiences" : "projets"}`} className="flex items-center text-[rgba(89,0,0,1)] hover:text-[#9c391b] transition font-medium" aria-label="Retour">
                     <img src="/portfolio/img/components/arrow-white.svg" width={26} alt="Flèche retour" className="invert sepia hue-rotate-[-10deg] saturate-200" />
-                    <span className="p-2">Retour aux projets</span>
+                    <span className="p-2">{category === "experience" ? "Retour aux expériences" : "Retour aux projets"}</span>
                 </a>
             </div>
 
@@ -74,7 +75,7 @@ export default function Project({ nomProjet }) {
                 {content}
             </div>
 
-            {preuves && preuves.length > 0 ? (
+            {showPreuves && (
                 <div className="mx-4 md:mx-8 mb-10 rounded-2xl bg-[#ffd969] border border-[#9c391b]/30 shadow-lg p-6 md:p-8">
                     <h2 className="text-3xl font-bold text-[#9c391b] mb-6 text-center">Aperçus du projet</h2>
                     <div className="relative w-full max-w-4xl mx-auto">
@@ -123,13 +124,6 @@ export default function Project({ nomProjet }) {
                             ))}
                         </div>
                     )}
-                </div>
-            ) : (
-                <div className="mx-4 md:mx-8 mb-10 rounded-2xl bg-[#ffd969] border border-[#9c391b]/30 shadow-lg p-6 md:p-8">
-                    <h2 className="text-3xl font-bold text-[#9c391b] mb-6 text-center">Aperçus du projet</h2>
-                    <div className="w-full max-w-4xl mx-auto h-64 flex items-center justify-center bg-[#f8e5a8] rounded-2xl border border-[#9c391b]/20">
-                        <p className="text-[rgba(89,0,0,0.7)]">Aucune image disponible pour ce projet.</p>
-                    </div>
                 </div>
             )}
 

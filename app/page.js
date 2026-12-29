@@ -2,6 +2,7 @@ import Navbar from "@/app/components/Navbar";
 import HeroSection from "@/app/accueil/HeroSection";
 import Presentation from "@/app/accueil/Presentation";
 import Projects from "@/app/accueil/Projects";
+import Formations from "@/app/accueil/Formations";
 import Contacts from "@/app/accueil/Contacts";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
           <HeroSection />
           <Presentation />
           <Projects />
+          <Formations />
           <Contacts />
       </div>
   );

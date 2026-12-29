@@ -14,7 +14,7 @@ export default function LinkHover({ text, href, previewImage }) {
         <span className="relative inline-block">
       <a
           href={href}
-          className="text-[#D49C6A] hover:underline transition-colors duration-300"
+          className="text-gray-100 hover:underline transition-colors duration-300"
           onMouseEnter={() => setShowPreview(true)}
           onMouseLeave={() => setShowPreview(false)}
           onMouseMove={handleMouseMove}
@@ -42,7 +42,7 @@ export default function LinkHover({ text, href, previewImage }) {
                         height={previewImage.height}
                         unoptimized
                     />
-                    <div className="text-xs p-2 bg-gray-800 text-white">
+                    <div className="text-xs p-2 bg-gray-800 text-gray-100">
                         {new URL(href).hostname}
                     </div>
                 </div>

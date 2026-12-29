@@ -6,11 +6,11 @@ export default function ProjectPreview({ nom, desc, img, link, logo }) {
         <Link
             href={link}
             aria-label={`Voir le projet ${nom}`}
-            className="block focus:outline-none focus:ring-2 focus:ring-[#bfae4f] rounded-2xl"
+            className="block focus:outline-none focus:ring-2 focus:ring-[#9c391b] rounded-2xl"
         >
             <div
                 className="project-preview max-w-xl w-full rounded-2xl shadow-lg bg-black border transition-all duration-300 group-hover:shadow-2xl group-hover:border-yellow-400"
-                style={{ borderColor: "#bfae4f" }}
+                style={{ borderColor: "#9c391b" }}
             >
                 <div className="relative w-full h-48 overflow-hidden rounded-t-2xl bg-gray-900 group">
                     {img && (
@@ -29,7 +29,7 @@ export default function ProjectPreview({ nom, desc, img, link, logo }) {
 
                 <div className="px-6 py-5 relative">
                     {logo && (
-                        <div className="w-10 h-10 rounded-full bg-black shadow flex items-center justify-center absolute -top-5 left-6 border border-[#bfae4f]">
+                        <div className="w-10 h-10 rounded-full bg-black shadow flex items-center justify-center absolute -top-5 left-6 border border-[#9c391b]">
                             <Image
                                 src={logo}
                                 alt="logo"
@@ -41,7 +41,7 @@ export default function ProjectPreview({ nom, desc, img, link, logo }) {
                         </div>
                     )}
 
-                    <h2 className="text-2xl font-bold text-[#bfae4f] mb-2 group-hover:text-yellow-400 transition-colors">
+                    <h2 className="text-2xl font-bold text-[#9c391b] mb-2 group-hover:text-yellow-200 transition-colors">
                         {nom}
                     </h2>
                     <p className="text-gray-300 text-sm mb-4 text-justify line-clamp-4">
