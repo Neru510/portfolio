@@ -1,5 +1,44 @@
 import Navbar from "../components/Navbar";
 
+const Level = ({ level, label }) => {
+  const styles = {
+    "À consolider": "bg-black/20 text-gray-200 border-white/25",
+    "À confirmer": "bg-black/20 text-[#ffd969] border-[#ffd969]/70",
+    "Confirmé": "bg-black/20 text-[#f8e5a8] border-[#f8e5a8]/60",
+    "Maîtrisé": "bg-black/20 text-green-300 border-green-300/60",
+  };
+  return (
+    <span className={`inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full border ${styles[label] || styles["À consolider"]}`}>
+      {level} — {label}
+    </span>
+  );
+};
+
+const Tag = ({ children }) => (
+  <span className="inline-block mt-2 mr-2 text-xs bg-black/20 text-[#ffd969] border border-[#ffd969]/60 px-2 py-0.5 rounded-full">{children}</span>
+);
+
+const Item = ({ title, level, levelLabel, children, tags = [] }) => (
+  <div className="bg-[rgba(156,57,27,0.69)] rounded-xl p-4 border border-[#ffd969]/25">
+    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <span className="text-white text-sm font-medium">{title}</span>
+      <Level level={level} label={levelLabel} />
+    </div>
+    <p className="text-white/90 text-sm leading-relaxed">{children}</p>
+    <div className="flex flex-wrap gap-1">{tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
+  </div>
+);
+
+const Todo = ({ title }) => (
+  <div className="bg-[rgba(156,57,27,0.45)] rounded-xl p-4 border border-dashed border-[#ffd969]/25">
+    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <span className="text-white/80 text-sm font-medium">{title}</span>
+      <Level level="Niveau 1" label="À consolider" />
+    </div>
+    <p className="text-white/70 text-sm leading-relaxed italic">À consolider — preuve à apporter au fil des projets et expériences à l'UTT.</p>
+  </div>
+);
+
 export default function Apprentissage() {
   return (
     <div id="main-content">
@@ -8,447 +47,133 @@ export default function Apprentissage() {
         <div className="max-w-5xl mx-auto">
 
           <div className="text-center mb-14">
-            <h1 className="text-4xl font-bold text-[#bfae4f] tracking-wide mb-4">Portfolio d'Apprentissage</h1>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-              Bilan des compétences du BUT Informatique développées et mobilisées au travers de mes projets académiques et professionnels.
+            <h1 className="text-4xl font-extrabold text-white [paint-order:stroke_fill] [-webkit-text-stroke:4px_rgba(100,8,8,0.9)] tracking-wide mb-4 drop-shadow-[0_2px_10px_rgba(255,244,200,0.7)]">Portfolio d'Apprentissage</h1>
+            <p className="text-2xl text-white font-semibold max-w-2xl mx-auto mb-8 leading-relaxed [paint-order:stroke_fill] [-webkit-text-stroke:3px_rgba(100,8,8,0.9)] drop-shadow-[0_1px_4px_rgba(255,244,200,0.7)]">
+              Bilan de mes compétences du référentiel <span className="font-bold">ISI (Informatique et Systèmes d'Information — UTT)</span>,
+              construites à partir de mes projets académiques et professionnels. Les preuves présentées réutilisent mes expériences réelles ;
+              les compétences non encore mobilisées sont indiquées comme <span className="font-bold">à consolider</span>.
             </p>
           </div>
 
-          <div className="bg-[#18181b] rounded-2xl shadow-lg p-8 mb-8 border border-[#bfae4f]">
+          {/* BLOC 1 */}
+          <div className="bg-[#ffd969] rounded-2xl shadow-lg p-8 mb-8 border border-[#9c391b]">
             <div className="flex items-center gap-4 mb-6">
-              <span className="bg-[#bfae4f] text-black font-bold text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0">1</span>
+              <span className="bg-[#c23d3d] text-gray-100 font-bold text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0">1</span>
               <div>
-                <h2 className="text-2xl font-bold text-[#bfae4f] tracking-wide">Réaliser</h2>
-                <p className="text-gray-400 text-sm italic">Adapter des applications sur un ensemble de supports</p>
+                <h2 className="text-2xl font-bold text-[#9c391b] tracking-wide">Analyser</h2>
+                <p className="text-[#ffd969]/80 text-sm italic">Analyser le contexte et formaliser les besoins d'un projet informatique ou de SI en prenant en compte la complexité socio-technique</p>
               </div>
             </div>
 
-            <p className="text-justify text-gray-200 leading-relaxed mb-8">
-              La compétence <span className="font-semibold text-yellow-200">Réaliser</span> est celle que j'ai le plus exercée tout au long de mon parcours.
-              Que ce soit en développant des fonctionnalités sur des applications en production lors de mon alternance, en concevant une architecture
-              complète pour une start-up, ou en pilotant un POC de zéro, j'ai appris à adapter mes solutions aux contraintes techniques, humaines et
-              organisationnelles de chaque contexte.
-            </p>
-
-            <div className="mb-6">
-              <span className="inline-block bg-[#bfae4f]/20 text-[#bfae4f] text-xs font-semibold px-3 py-1 rounded-full mb-4">Niveau 2 — Partir des exigences et aller jusqu'à une application complète</span>
-              <div className="space-y-4">
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC1</span>
-                    <span className="text-gray-400 text-sm">Élaborer et implémenter les spécifications fonctionnelles et non fonctionnelles</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur le projet <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai recueilli et formalisé les besoins du client pour produire un cahier des charges structuré,
-                    comprenant les spécifications fonctionnelles et non fonctionnelles. Ce travail a nécessité une analyse précise des exigences métiers
-                    et techniques, ainsi qu'une communication claire et régulière avec la cliente.
-                  </p>
-                  <span className="inline-block mt-2 text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC4</span>
-                    <span className="text-gray-400 text-sm">Vérifier et valider la qualité de l'application par les tests</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai mis en œuvre une stratégie de tests complète, intégrant des tests unitaires, d'intégration et système.
-                    L'utilisation d'outils automatisés m'a permis de détecter rapidement les anomalies, tandis que des tests utilisateurs ont validé
-                    l'ergonomie et l'accessibilité de l'interface.
-                  </p>
-                  <span className="inline-block mt-2 text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                </div>
-
-              </div>
-            </div>
-
-            <div>
-              <span className="inline-block bg-yellow-400/20 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full mb-4">Niveau 3 — Adapter des applications sur un ensemble de supports</span>
-              <div className="space-y-4">
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-yellow-400/30">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-300 font-bold text-sm">AC1</span>
-                    <span className="text-gray-400 text-sm">Choisir et implémenter les architectures adaptées</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai choisi et implémenté l'architecture technique du projet : Symfony (MVC) associé à MariaDB, Tailwind CSS
-                    et JavaScript, avec l'intégration de plugins tiers. Sur <span className="font-semibold text-yellow-200">QA-Copilot</span>, j'ai conçu l'architecture du POC en formalisant mes
-                    choix via des ADRs et un diagramme d'architecture, garantissant une base solide pour le MVP.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">Alternance — QA-Copilot</span>
-                  </div>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-yellow-400/30">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-300 font-bold text-sm">AC2</span>
-                    <span className="text-gray-400 text-sm">Faire évoluer une application existante</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Lors de mon alternance chez <span className="font-semibold text-yellow-200">Nudibranches Technologies</span>, j'ai contribué à faire évoluer les applications
-                    <span className="font-semibold text-yellow-200"> Abyssens</span> et <span className="font-semibold text-yellow-200">Pro-Archives</span> en y intégrant de nouvelles fonctionnalités :
-                    formulaire d'avis sur les réponses IA, personnalisation de l'onboarding et ajout d'un système de versioning. Ces développements
-                    ont nécessité de comprendre le fonctionnement existant de chaque application pour s'y intégrer de manière cohérente et non régressive.
-                  </p>
-                  <span className="inline-block mt-2 text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">Alternance — Abyssens & Pro-Archives</span>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-yellow-400/30">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-300 font-bold text-sm">AC3</span>
-                    <span className="text-gray-400 text-sm">Intégrer des solutions dans un environnement de production</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    J'ai déployé et mis en production le site <span className="font-semibold text-yellow-200">GoPetSit</span>, accessible en ligne, impliquant la configuration serveur et la gestion du nom de domaine.
-                    Les fonctionnalités développées sur <span className="font-semibold text-yellow-200">Abyssens</span> et <span className="font-semibold text-yellow-200">Pro-Archives</span> ont également été
-                    intégrées dans des environnements de production actifs, utilisés par de vrais clients, me confrontant aux exigences de stabilité et de rigueur en conditions réelles.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">Alternance</span>
-                  </div>
-                </div>
-
-              </div>
+            <div className="space-y-4">
+              <Item title="Définition du besoin" level="Niveau 2" levelLabel="À confirmer" tags={["GoPetSit"]}>
+                Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai analysé le contexte de la start-up et repéré les besoins utiles au projet (acteurs, usages, contraintes), en m'appuyant sur des échanges réguliers avec la cliente pour définir un périmètre stable servant de base à la suite du projet.
+              </Item>
+              <Item title="Modélisation des besoins métier" level="Niveau 2" levelLabel="À confirmer" tags={["GoPetSit", "CTF+Z", "Snorlax"]}>
+                Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai modélisé les besoins métier (mise en relation, réservation, gestion des profils) pour établir les exigences fonctionnelles générales. Sur <span className="font-semibold text-yellow-200">CTF+Z</span>, j'ai formalisé les besoins utilisateurs via des user stories en tant que Product Owner. Sur <span className="font-semibold text-yellow-200">Snorlax</span>, les besoins fonctionnels (recettes, critiques, utilisateurs) ont été identifiés pour guider le développement (modélisation formalisée à approfondir).
+              </Item>
+              <Item title="Spécifications (cahier des charges)" level="Niveau 3" levelLabel="Confirmé" tags={["GoPetSit", "Stage La Poste", "Nuit de l'Info 2025"]}>
+                Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai produit un cahier des charges structuré spécifiant les exigences fonctionnelles, techniques et non fonctionnelles, validé avec la cliente. En stage à <span className="font-semibold text-yellow-200">La Poste</span>, j'ai traduit les besoins métiers en spécifications pour les robots RPA (dont la traçabilité par logs). Sur la <span className="font-semibold text-yellow-200">Nuit de l'Info 2025</span>, j'ai défini des spécifications fonctionnelles à partir des besoins identifiés pour cadrer les développements.
+              </Item>
             </div>
           </div>
 
-          <div className="bg-[#18181b] rounded-2xl shadow-lg p-8 mb-8 border border-[#bfae4f]">
+          {/* BLOC 2 */}
+          <div className="bg-[#ffd969] rounded-2xl shadow-lg p-8 mb-8 border border-[#9c391b]">
             <div className="flex items-center gap-4 mb-6">
-              <span className="bg-[#bfae4f] text-black font-bold text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0">3</span>
+              <span className="bg-[#d08a3c] text-gray-100 font-bold text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0">2</span>
               <div>
-                <h2 className="text-2xl font-bold text-[#bfae4f] tracking-wide">Administrer</h2>
-                <p className="text-gray-400 text-sm italic">Déployer des services dans une architecture réseau</p>
+                <h2 className="text-2xl font-bold text-[#9c391b] tracking-wide">Élaborer</h2>
+                <p className="text-[#ffd969]/80 text-sm italic">Élaborer une solution numérique en prenant en compte les conséquences sur la société et les individus</p>
               </div>
             </div>
 
-            <p className="text-justify text-gray-200 leading-relaxed mb-8">
-              La compétence <span className="font-semibold text-yellow-200">Administrer</span> s'est manifestée à travers le déploiement d'applications web,
-              la mise en place de services sécurisés et la gestion d'environnements de production. Elle a été particulièrement mobilisée sur les projets
-              <span className="font-semibold text-yellow-200"> GoPetSit</span> et <span className="font-semibold text-yellow-200">CTF+Z</span>.
-            </p>
-
-            <div>
-              <span className="inline-block bg-[#bfae4f]/20 text-[#bfae4f] text-xs font-semibold px-3 py-1 rounded-full mb-4">Niveau 2</span>
-              <div className="space-y-4">
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC1</span>
-                    <span className="text-gray-400 text-sm">Concevoir et développer des applications communicantes</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai conçu et développé des applications communicantes avec Symfony, en organisant la structure backend
-                    autour de services RESTful pour assurer une communication fluide entre les modules.
-                  </p>
-                  <span className="inline-block mt-2 text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC2</span>
-                    <span className="text-gray-400 text-sm">Déployer des services dans une architecture réseau</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">CTF+Z</span>, j'ai déployé l'application sur un VPS en utilisant <span className="font-semibold text-yellow-200">Docker</span>,
-                    maîtrisant l'encapsulation de services dans des conteneurs, la configuration réseau et la mise en production dans un environnement virtualisé fiable et sécurisé.
-                  </p>
-                  <span className="inline-block mt-2 text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">CTF+Z</span>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC3</span>
-                    <span className="text-gray-400 text-sm">Sécuriser les services et les données</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span> et <span className="font-semibold text-yellow-200">CTF+Z</span>, j'ai appliqué des bonnes pratiques de sécurisation :
-                    protection des routes sensibles, gestion des droits d'accès, validation des données en entrée, chiffrement des mots de passe et configuration HTTPS.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">CTF+Z</span>
-                  </div>
-                </div>
-
-              </div>
+            <div className="space-y-4">
+              <Item title="Modèles" level="Niveau 2" levelLabel="À confirmer" tags={["GoPetSit"]}>
+                Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai conçu le modèle de données du système (schéma relationnel sous MariaDB, entités utilisateurs/annonces/réservations et leurs relations) pour exprimer la structure du SI en cohérence avec les besoins métier.
+              </Item>
+              <Item title="Solutions techniques" level="Niveau 3" levelLabel="Confirmé" tags={["GoPetSit", "Alternance", "CTF+Z", "Stage La Poste", "Nuit de l'Info 2025"]}>
+                J'ai formalisé des solutions techniques adaptées aux contextes : <span className="font-semibold text-yellow-200">GoPetSit</span> (Symfony MVC, MariaDB, Tailwind/JS, plugins tiers), <span className="font-semibold text-yellow-200">Alternance</span> (choix d'architecture pour QA-Copilot nourris par une veille IA/cloud), <span className="font-semibold text-yellow-200">CTF+Z</span> (CTFd, Docker, VPS), <span className="font-semibold text-yellow-200">La Poste</span> (structures d'échanges adaptées aux processus RPA) et <span className="font-semibold text-yellow-200">Nuit de l'Info</span> (Symfony API Platform, Vue.js, Docker, CI/CD).
+              </Item>
+              <Todo title="Évaluation du modèle (maquettes, règles de l'art, tests utilisateurs)" />
+              <Item title="Traduction en architecture / spécifications détaillées" level="Niveau 3" levelLabel="Confirmé" tags={["Alternance — QA-Copilot", "Snorlax"]}>
+                Sur <span className="font-semibold text-yellow-200">QA-Copilot</span> (alternance), j'ai traduit le besoin en une architecture cohérente formalisée par des ADRs et un diagramme d'architecture, base du MVP. Sur <span className="font-semibold text-yellow-200">Snorlax</span>, j'ai conçu une architecture full-stack complète (API REST Symfony/API Platform, client Vue.js) avec une séparation claire des responsabilités.
+              </Item>
             </div>
           </div>
 
-          <div className="bg-[#18181b] rounded-2xl shadow-lg p-8 mb-8 border border-[#bfae4f]">
+          {/* BLOC 3 */}
+          <div className="bg-[#ffd969] rounded-2xl shadow-lg p-8 mb-8 border border-[#9c391b]">
             <div className="flex items-center gap-4 mb-6">
-              <span className="bg-[#bfae4f] text-black font-bold text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0">4</span>
+              <span className="bg-[#9c391b] text-black font-bold text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0">3</span>
               <div>
-                <h2 className="text-2xl font-bold text-[#bfae4f] tracking-wide">Gérer les données</h2>
-                <p className="text-gray-400 text-sm italic">Concevoir, gérer, administrer et exploiter les données</p>
+                <h2 className="text-2xl font-bold text-[#9c391b] tracking-wide">Concrétiser</h2>
+                <p className="text-[#ffd969]/80 text-sm italic">Concrétiser une solution informatique en faisant preuve d'innovation dans un souci de faisabilité et de soutenabilité</p>
               </div>
             </div>
 
-            <p className="text-justify text-gray-200 leading-relaxed mb-8">
-              La compétence <span className="font-semibold text-yellow-200">Gérer les données</span> a été mobilisée à travers la conception de bases de données,
-              la restitution visuelle d'informations et la manipulation de données hétérogènes sur des projets variés.
-            </p>
-
-            <div>
-              <span className="inline-block bg-[#bfae4f]/20 text-[#bfae4f] text-xs font-semibold px-3 py-1 rounded-full mb-4">Niveau 2</span>
-              <div className="space-y-4">
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC3</span>
-                    <span className="text-gray-400 text-sm">Restituer des données à travers la programmation et la visualisation</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai développé des interfaces interactives permettant la visualisation et la modification de données via des
-                    cartes et des formulaires dynamiques. Sur <span className="font-semibold text-yellow-200">CTF+Z</span>, j'ai organisé des tableaux de scores, des historiques de participation
-                    et des statistiques pour offrir une visualisation claire de la progression des utilisateurs.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">CTF+Z</span>
-                  </div>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC4</span>
-                    <span className="text-gray-400 text-sm">Manipuler des données hétérogènes</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">CTF+Z</span>, j'ai manipulé des données hétérogènes provenant des inscriptions, des soumissions de défis et des résultats
-                    pour les agréger et les traiter de manière uniforme, assurant la cohérence de l'expérience utilisateur.
-                  </p>
-                  <span className="inline-block mt-2 text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">CTF+Z</span>
-                </div>
-
-              </div>
+            <div className="space-y-4">
+              <Item title="Environnement de développement" level="Niveau 2" levelLabel="À confirmer" tags={["CTF+Z", "Stage La Poste", "Nuit de l'Info 2025"]}>
+                J'ai mis en place ou utilisé des environnements adaptés aux projets : <span className="font-semibold text-yellow-200">CTF+Z</span> (conteneurisation Docker, configuration des services), <span className="font-semibold text-yellow-200">La Poste</span> (machines virtuelles pour migration et configuration des robots) et <span className="font-semibold text-yellow-200">Nuit de l'Info</span> (Docker, GitHub Actions).
+              </Item>
+              <Item title="Prototypage & développement" level="Niveau 3" levelLabel="Confirmé" tags={["GoPetSit", "Alternance", "Stage La Poste", "Snorlax", "Nuit de l'Info 2025"]}>
+                J'ai concrétisé des solutions logicielles en situation réelle : <span className="font-semibold text-yellow-200">GoPetSit</span> (développement Symfony, fonctionnalités de recherche/cartes/formulaires), <span className="font-semibold text-yellow-200">Alternance</span> (évolutions fullstack sur Abyssens/Pro-Archives, onboarding, versioning), <span className="font-semibold text-yellow-200">La Poste</span> (robots RPA et routes API), <span className="font-semibold text-yellow-200">Snorlax</span> (briques recettes/critiques/utilisateurs) et <span className="font-semibold text-yellow-200">Nuit de l'Info</span> (prototype API+front en temps contraint).
+              </Item>
+              <Item title="Intégration & recette" level="Niveau 3" levelLabel="Confirmé" tags={["GoPetSit", "Alternance", "CTF+Z", "Stage La Poste", "Nuit de l'Info 2025"]}>
+                <span className="font-semibold text-yellow-200">GoPetSit</span> : stratégie de tests (unitaires, intégration, système, tests utilisateurs) validant la conformité avant mise à disposition. <span className="font-semibold text-yellow-200">Alternance</span> : intégration de fonctionnalités en production (Abyssens/Pro-Archives). <span className="font-semibold text-yellow-200">CTF+Z</span> : déploiement/intégration sur VPS Docker. <span className="font-semibold text-yellow-200">La Poste</span> : validation par SonarQube et tests automatisés (Pytest). <span className="font-semibold text-yellow-200">Nuit de l'Info</span> : vérification manuelle des endpoints/tokens.
+              </Item>
             </div>
           </div>
 
-          <div className="bg-[#18181b] rounded-2xl shadow-lg p-8 mb-8 border border-[#bfae4f]">
+          {/* BLOC 4 */}
+          <div className="bg-[#ffd969] rounded-2xl shadow-lg p-8 mb-8 border border-[#9c391b]">
             <div className="flex items-center gap-4 mb-6">
-              <span className="bg-[#bfae4f] text-black font-bold text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0">5</span>
+              <span className="bg-[#5d8a66] text-gray-100 font-bold text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0">4</span>
               <div>
-                <h2 className="text-2xl font-bold text-[#bfae4f] tracking-wide">Conduire un projet</h2>
-                <p className="text-gray-400 text-sm italic">Participer à la conception et à la mise en œuvre d'un projet SI</p>
+                <h2 className="text-2xl font-bold text-[#9c391b] tracking-wide">Accompagner</h2>
+                <p className="text-[#ffd969]/80 text-sm italic">Accompagner le déploiement et les usages d'une solution/SI avec une logique d'amélioration continue</p>
               </div>
             </div>
 
-            <p className="text-justify text-gray-200 leading-relaxed mb-8">
-              La compétence <span className="font-semibold text-yellow-200">Conduire un projet</span> traverse l'ensemble de mon parcours.
-              Du recueil des besoins clients à la gestion de sprints Scrum, en passant par l'intégration dans des systèmes d'information existants,
-              j'ai développé une vision complète du cycle de vie d'un projet informatique, aussi bien dans un contexte académique que professionnel.
-            </p>
-
-            <div className="mb-6">
-              <span className="inline-block bg-[#bfae4f]/20 text-[#bfae4f] text-xs font-semibold px-3 py-1 rounded-full mb-4">Niveau 2 — Appliquer une démarche de suivi de projet</span>
-              <div className="space-y-4">
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC2</span>
-                    <span className="text-gray-400 text-sm">Formaliser les besoins du client et de l'utilisateur</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">CTF+Z</span>, j'ai formalisé les besoins utilisateurs à travers la rédaction de user stories en tant que Product Owner.
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai produit un cahier des charges complet à partir des échanges avec la cliente.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">CTF+Z</span>
-                  </div>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC3</span>
-                    <span className="text-gray-400 text-sm">Identifier les critères de faisabilité d'un projet</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span> et <span className="font-semibold text-yellow-200">CTF+Z</span>, j'ai évalué la faisabilité en tenant compte des contraintes
-                    budgétaires, humaines et techniques, permettant de définir un périmètre réaliste et cohérent avec les moyens disponibles.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">CTF+Z</span>
-                  </div>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC4</span>
-                    <span className="text-gray-400 text-sm">Définir et mettre en œuvre une démarche de suivi de projet</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span> et <span className="font-semibold text-yellow-200">CTF+Z</span>, j'ai mis en œuvre la méthode
-                    <span className="font-semibold text-yellow-200"> Scrum</span> avec des cérémonies régulières (sprint planning, daily, reviews), assurant le suivi des livrables et le respect des délais.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">CTF+Z</span>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            <div>
-              <span className="inline-block bg-yellow-400/20 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full mb-4">Niveau 3 — Participer à la conception et à la mise en œuvre d'un projet SI</span>
-              <div className="space-y-4">
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-yellow-400/30">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-300 font-bold text-sm">AC1</span>
-                    <span className="text-gray-400 text-sm">Mesurer les impacts économiques, sociétaux et technologiques</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, le site constitue l'outil commercial central de la start-up : j'ai mesuré son impact en tenant compte des
-                    contraintes budgétaires et des enjeux de visibilité. Lors de mon alternance, j'ai compris en quoi l'IA représente une valeur ajoutée
-                    concrète pour les utilisateurs d'<span className="font-semibold text-yellow-200">Abyssens</span> et les syndics de <span className="font-semibold text-yellow-200">Pro-Archives</span>.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">Alternance</span>
-                  </div>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-yellow-400/30">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-300 font-bold text-sm">AC2</span>
-                    <span className="text-gray-400 text-sm">Savoir intégrer un projet informatique dans le SI d'une organisation</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai conçu une architecture complète s'intégrant dans le SI de la start-up.
-                    Sur <span className="font-semibold text-yellow-200">Pro-Archives</span>, j'ai veillé à ce que mes développements s'inscrivent dans le système d'information
-                    des syndics, en respectant les flux de données et contraintes organisationnelles existants.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">Alternance — Pro-Archives</span>
-                  </div>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-yellow-400/30">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-300 font-bold text-sm">AC3</span>
-                    <span className="text-gray-400 text-sm">Savoir adapter un système d'information</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai adapté le SI en fonction des retours client tout au long du projet.
-                    Sur <span className="font-semibold text-yellow-200">Abyssens</span> et <span className="font-semibold text-yellow-200">Pro-Archives</span>, le développement du versioning
-                    et la personnalisation de l'onboarding illustrent ma capacité à faire évoluer un système d'information en réponse aux besoins utilisateurs.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">Alternance</span>
-                  </div>
-                </div>
-
-              </div>
+            <div className="space-y-4">
+              <Item title="Tactique de transformation des usages" level="Niveau 2" levelLabel="À confirmer" tags={["GoPetSit", "Alternance — Pro-Archives", "Stage La Poste", "Snorlax"]}>
+                Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai accompagné la cliente dans l'appropriation de l'outil (explication des choix, impacts sur l'activité). Sur <span className="font-semibold text-yellow-200">Pro-Archives</span>, j'ai tenu compte des usages des syndics et de leurs contraintes organisationnelles. À <span className="font-semibold text-yellow-200">La Poste</span>, j'ai observé les impacts de la RPA sur les pratiques métiers. Sur <span className="font-semibold text-yellow-200">Snorlax</span>, la mise en place d'une validation admin a répondu à un enjeu d'usage/modération.
+              </Item>
+              <Item title="Déploiement & accompagnement du changement" level="Niveau 3" levelLabel="Confirmé" tags={["GoPetSit", "CTF+Z", "Stage La Poste", "Snorlax"]}>
+                <span className="font-semibold text-yellow-200">GoPetSit</span> : mise en ligne du site (serveur, domaine) et accompagnement du client à la prise en main. <span className="font-semibold text-yellow-200">CTF+Z</span> : déploiement sur serveur accessible aux utilisateurs. <span className="font-semibold text-yellow-200">La Poste</span> : mise en production de robots RPA intégrés au SI. <span className="font-semibold text-yellow-200">Snorlax</span> : déploiement sur serveur réel sécurisé (Apache/HTTPS).
+              </Item>
+              <Item title="Évolution continue" level="Niveau 2" levelLabel="À confirmer" tags={["GoPetSit", "Alternance", "Stage La Poste"]}>
+                <span className="font-semibold text-yellow-200">GoPetSit</span> : ajustements post-mise en ligne selon les retours client. <span className="font-semibold text-yellow-200">Alternance</span> : évolution du SI (versioning Pro-Archives, personnalisation de l'onboarding Abyssens) en réponse aux besoins utilisateurs. <span className="font-semibold text-yellow-200">La Poste</span> : supervision et migration d'automatisations (logs, gestion des erreurs) pour assurer leur pérennité.
+              </Item>
             </div>
           </div>
 
-          <div className="bg-[#18181b] rounded-2xl shadow-lg p-8 mb-8 border border-[#bfae4f]">
+          {/* BLOC 5 */}
+          <div className="bg-[#ffd969] rounded-2xl shadow-lg p-8 mb-8 border border-[#9c391b]">
             <div className="flex items-center gap-4 mb-6">
-              <span className="bg-[#bfae4f] text-black font-bold text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0">6</span>
+              <span className="bg-[#4a6fa5] text-gray-100 font-bold text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0">5</span>
               <div>
-                <h2 className="text-2xl font-bold text-[#bfae4f] tracking-wide">Collaborer</h2>
-                <p className="text-gray-400 text-sm italic">Manager une équipe informatique</p>
+                <h2 className="text-2xl font-bold text-[#9c391b] tracking-wide">Piloter / Sécuriser la livraison</h2>
+                <p className="text-[#ffd969]/80 text-sm italic">Sécuriser la livraison d'une solution informatique alignée aux enjeux de l'organisation en pilotant un projet et des équipes</p>
               </div>
             </div>
 
-            <p className="text-justify text-gray-200 leading-relaxed mb-8">
-              La compétence <span className="font-semibold text-yellow-200">Collaborer</span> s'est développée à la fois dans des contextes d'équipe pluridisciplinaire
-              et en totale autonomie. Du management d'une équipe de six étudiants sur <span className="font-semibold text-yellow-200">GoPetSit</span> au pilotage solo du POC
-              <span className="font-semibold text-yellow-200"> QA-Copilot</span>, j'ai su m'adapter à des configurations très différentes.
-            </p>
-
-            <div className="mb-6">
-              <span className="inline-block bg-[#bfae4f]/20 text-[#bfae4f] text-xs font-semibold px-3 py-1 rounded-full mb-4">Niveau 2 — Situer son rôle au sein d'une équipe</span>
-              <div className="space-y-4">
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-[#bfae4f]/20">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#bfae4f] font-bold text-sm">AC3</span>
-                    <span className="text-gray-400 text-sm">Mobiliser les compétences interpersonnelles pour intégrer une équipe</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span> et <span className="font-semibold text-yellow-200">CTF+Z</span>, j'ai mobilisé mes compétences interpersonnelles
-                    pour garantir une collaboration efficace, assurer la coordination entre les membres et faciliter la prise de décision collective.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">CTF+Z</span>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            <div>
-              <span className="inline-block bg-yellow-400/20 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full mb-4">Niveau 3 — Manager une équipe informatique</span>
-              <div className="space-y-4">
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-yellow-400/30">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-300 font-bold text-sm">AC1</span>
-                    <span className="text-gray-400 text-sm">Organiser et partager une veille technologique et informationnelle</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Évoluant dans un environnement centré sur l'IA et le cloud souverain chez <span className="font-semibold text-yellow-200">Nudibranches Technologies</span>,
-                    j'ai développé une veille technologique active sur les LLMs, les architectures cloud-native et les outils de QA automatisés.
-                    Cette veille a directement nourri la conception du POC <span className="font-semibold text-yellow-200">QA-Copilot</span> et mes choix techniques.
-                  </p>
-                  <span className="inline-block mt-2 text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">Alternance</span>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-yellow-400/30">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-300 font-bold text-sm">AC2</span>
-                    <span className="text-gray-400 text-sm">Identifier les enjeux de l'économie de l'innovation numérique</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    J'ai accompagné la start-up <span className="font-semibold text-yellow-200">GoPetSit</span> dans la compréhension des enjeux du numérique, en expliquant les choix techniques,
-                    les possibilités d'évolution et les opportunités offertes par le web pour leur modèle économique.
-                  </p>
-                  <span className="inline-block mt-2 text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-yellow-400/30">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-300 font-bold text-sm">AC3</span>
-                    <span className="text-gray-400 text-sm">Guider la conduite du changement informatique</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    J'ai guidé la conduite du changement sur <span className="font-semibold text-yellow-200">GoPetSit</span> en formant le client à l'utilisation du back-office,
-                    en rédigeant de la documentation et en l'accompagnant dans l'appropriation de l'outil numérique central à son activité.
-                  </p>
-                  <span className="inline-block mt-2 text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                </div>
-
-                <div className="bg-[#09090b] rounded-xl p-4 border border-yellow-400/30">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-300 font-bold text-sm">AC4</span>
-                    <span className="text-gray-400 text-sm">Accompagner le management de projet informatique</span>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sur <span className="font-semibold text-yellow-200">GoPetSit</span>, j'ai assuré le management du projet de bout en bout sur 5 mois.
-                    Lors de mon alternance, en pilotant seule <span className="font-semibold text-yellow-200">QA-Copilot</span> — du PRD aux ADRs jusqu'au MVP —
-                    j'ai assumé un rôle de gestion de projet à part entière, structurant les étapes et livrant des livrables clairs et exploitables.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">GoPetSit</span>
-                    <span className="text-xs bg-[#bfae4f]/10 text-[#bfae4f] px-2 py-0.5 rounded-full">Alternance — QA-Copilot</span>
-                  </div>
-                </div>
-
-              </div>
+            <div className="space-y-4">
+              <Item title="Cadrage du projet" level="Niveau 3" levelLabel="Confirmé" tags={["GoPetSit", "Alternance", "CTF+Z", "Stage La Poste", "Nuit de l'Info 2025"]}>
+                <span className="font-semibold text-yellow-200">GoPetSit</span> : évaluation des ressources/contraintes (budget, humain, technique) pour définir un périmètre réaliste aligné sur les enjeux de la start-up. <span className="font-semibold text-yellow-200">Alternance</span> : mesure de l'alignement des solutions (Abyssens/Pro-Archives) aux enjeux métiers. <span className="font-semibold text-yellow-200">CTF+Z</span> : étude de faisabilité au sprint 0 (coûts, limites, compétences). <span className="font-semibold text-yellow-200">La Poste</span> : compréhension des enjeux d'automatisation dans un grand groupe. <span className="font-semibold text-yellow-200">Nuit de l'Info</span> : arbitrage des ambitions sous contrainte de temps.
+              </Item>
+              <Item title="Organisation & planification" level="Niveau 3" levelLabel="Confirmé" tags={["GoPetSit", "CTF+Z", "Snorlax", "Nuit de l'Info 2025"]}>
+                <span className="font-semibold text-yellow-200">GoPetSit</span> : organisation d'une équipe de 6, répartition des rôles et planification. <span className="font-semibold text-yellow-200">CTF+Z</span> : travail en Scrum (répartition des tâches, rituels). <span className="font-semibold text-yellow-200">Snorlax</span> : travail en duo structuré (tâches documentées, GitLab, deadline). <span className="font-semibold text-yellow-200">Nuit de l'Info</span> : coordination d'équipe en hackathon.
+              </Item>
+              <Item title="Suivi & livraison" level="Niveau 3" levelLabel="Confirmé" tags={["GoPetSit", "Alternance — QA-Copilot", "CTF+Z", "Stage La Poste"]}>
+                <span className="font-semibold text-yellow-200">GoPetSit</span> : suivi sur 5 mois (points réguliers, ajustements) jusqu'à la livraison. <span className="font-semibold text-yellow-200">Alternance</span> : pilotage autonome du POC QA-Copilot (étapes, livrables PRD/ADRs/MVP). <span className="font-semibold text-yellow-200">CTF+Z</span> : suivi Scrum (daily, planning, review). <span className="font-semibold text-yellow-200">La Poste</span> : reporting régulier en équipe.
+              </Item>
             </div>
           </div>
+
+          <p className="text-center text-gray-900 font-semibold text-lg mt-6 [paint-order:stroke_fill] [-webkit-text-stroke:2px_rgba(255, 255, 255,0.9)] drop-shadow-[0_1px_4px_rgba(255,244,200,0.7)]">
+            Référentiel : ISI — Informatique et Systèmes d'Information, Université de Technologie de Troyes (RNCP37485).
+          </p>
 
         </div>
       </div>
